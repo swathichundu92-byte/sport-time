@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>SECRET GAMING HQ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080014;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+header {
+    padding: 25px 10px;
+    background: #16052b;
+    border-bottom: 2px solid #bd55ff;
+    box-shadow: 0 0 20px purple;
+}
+
+h1 {
+    color: #d580ff;
+    text-shadow: 0 0 15px purple;
+}
+
+h2 {
+    color: #d580ff;
+}
+
+p {
+    color: #d8c5ed;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 6px;
+    background: #8b35d6;
+    color: white;
+    border: 2px solid #d580ff;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #bd55ff;
+}
+
+.card {
+    background: #19082e;
+    border: 2px solid #8b35d6;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 25px auto;
+    padding: 20px;
+    box-shadow: 0 0 15px #6815a5;
+}
+
+input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid purple;
+    margin: 8px;
+    max-width: 90%;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#world {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 3px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+.block {
+    aspect-ratio: 1;
+    border: 2px solid #222;
+    cursor: pointer;
+}
+
+.grass { background: #45a832; }
+.dirt { background: #8b572a; }
+.stone { background: #999; }
+
+#arena {
+    height: 300px;
+    background: #080014;
+    border: 2px solid #bd55ff;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+#target {
+    display: none;
+    position: absolute;
+    font-size: 35px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+footer {
+    padding: 25px;
+    color: #9e78ba;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💜 SECRET GAMING HQ 💜</h1>
+    <p>THE ULTIMATE SECRET GAMING HEADQUARTERS</p>
+</header>
+
+<!-- PASSWORD SCREEN -->
+
+<section id="login" class="card">
+    <h2>🔒 SECRET ACCESS</h2>
+    <p>Only authorized gamers can enter!</p>
+
+    <input type="password" id="password"
+    placeholder="Enter secret password">
+
+    <br>
+
+    <button onclick="login()">UNLOCK HQ</button>
+
+    <p id="loginMessage"></p>
+    <small>Demo password: GAMER123</small>
+</section>
+
+<!-- MAIN MENU -->
+
+<main id="home" class="hidden">
+
+    <section class="card">
+        <h2>🎮 WELCOME, AGENT!</h2>
+        <p>Your secret gaming headquarters is ready.</p>
+
+        <button onclick="showGame('minecraft')">
+            ⛏️ BLOCK WORLD
+        </button>
+
+        <button onclick="showGame('shooter')">
+            🎯 NEON STRIKE
+        </button>
+
+        <button onclick="logout()">
+            🔒 LOCK HQ
+        </button>
+    </section>
+
+    <!-- BLOCK BUILDING GAME -->
+
+    <section id="minecraft" class="card hidden">
+
+        <h2>⛏️ SECRET BLOCK WORLD</h2>
+
+        <p>Select a block and click a square to build!</p>
+
+        <button onclick="chooseBlock('grass')">
+            🌱 Grass
+        </button>
+
+        <button onclick="chooseBlock('dirt')">
+            🟫 Dirt
+        </button>
+
+        <button onclick="chooseBlock('stone')">
+            🪨 Stone
+        </button>
+
+        <div id="world"></div>
+
+        <p id="blockMessage">Choose a block!</p>
+
+        <button onclick="showGame('home')">
+            BACK TO HQ
+        </button>
+
+    </section>
+
+    <!-- SHOOTING GAME -->
+
+    <section id="shooter" class="card hidden">
+
+        <h2>🎯 NEON STRIKE</h2>
+
+        <p>Hit as many targets as possible in 30 seconds!</p>
+
+        <h3>
+            SCORE: <span id="score">0</span>
+        </h3>
+
+        <h3>
+            TIME: <span id="time">30</span>
+        </h3>
+
+        <div id="arena">
+            <button id="target"
+            onclick="hitTarget()">🎯</button>
+        </div>
+
+        <button onclick="startGame()" id="startButton">
+            START MISSION
+        </button>
+
+        <p id="gameMessage">Ready, agent?</p>
+
+        <button onclick="showGame('home')">
+            BACK TO HQ
+        </button>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>🔒 SECRET GAMING HQ © 2026</p>
+    <p>Created by a future game developer!</p>
+</footer>
+
+<script>
+
+// PASSWORD SYSTEM
+
+function login() {
+
+    let password =
+    document.getElementById("password").value;
+
+    if (password === "GAMER123") {
+
+        document.getElementById("login").classList.add("hidden");
+
+        document.getElementById("home").classList.remove("hidden");
+
+    } else {
+
+        document.getElementById("loginMessage").textContent =
+        "❌ WRONG PASSWORD! TRY AGAIN!";
+
+    }
+}
+
+function logout() {
+
+    document.getElementById("home").classList.add("hidden");
+
+    document.getElementById("login").classList.remove("hidden");
+
+    document.getElementById("password").value = "";
+}
+
+// GAME NAVIGATION
+
+function showGame(game) {
+
+    document.getElementById("minecraft").classList.add("hidden");
+
+    document.getElementById("shooter").classList.add("hidden");
+
+    if (game === "minecraft") {
+        document.getElementById("minecraft").classList.remove("hidden");
+    }
+
+    if (game === "shooter") {
+        document.getElementById("shooter").classList.remove("hidden");
+    }
+
+    if (game === "home") {
+        // Both games remain hidden.
+    }
+}
+
+// BLOCK BUILDING GAME
+
+let selectedBlock = "grass";
+
+const world = document.getElementById("world");
+
+function chooseBlock(block) {
+
+    selectedBlock = block;
+
+    document.getElementById("blockMessage").textContent =
+    "Selected: " + block;
+}
+
+for (let i = 0; i < 64; i++) {
+
+    let block = document.createElement("div");
+
+    block.className = "block grass";
+
+    block.addEventListener("click", function() {
+
+        block.className = "block " + selectedBlock;
+
+        document.getElementById("blockMessage").textContent =
+        "You placed a " + selectedBlock + " block!";
+
+    });
+
+    world.appendChild(block);
+}
+
+// NEON SHOOTING GAME
+
+let score = 0;
+let timeLeft = 30;
+let playing = false;
+let timer;
+
+const target = document.getElementById("target");
+const arena = document.getElementById("arena");
+
+function moveTarget() {
+
+    let maxX = arena.clientWidth - target.offsetWidth;
+
+    let maxY = arena.clientHeight - target.offsetHeight;
+
+    target.style.left = Math.random() * maxX + "px";
+
+    target.style.top = Math.random() * maxY + "px";
+}
+
+function startGame() {
+
+    if (playing) return;
+
+    score = 0;
+    timeLeft = 30;
+    playing = true;
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("time").textContent = timeLeft;
+
+    document.getElementById("gameMessage").textContent =
+    "🎯 HIT THE TARGET!";
+
+    target.style.display = "block";
+
+    document.getElementById("startButton").disabled = true;
+
+    moveTarget();
+
+    timer = setInterval(function() {
+
+        timeLeft--;
+
+        document.getElementById("time").textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+            endGame();
+        }
+
+    }, 1000);
+}
+
+function hitTarget() {
+
+    if (!playing) return;
+
+    score += 10;
+
+    document.getElementById("score").textContent = score;
+
+    moveTarget();
+}
+
+function endGame() {
+
+    playing = false;
+
+    clearInterval(timer);
+
+    target.style.display = "none";
+
+    document.getElementById("startButton").disabled = false;
+
+    document.getElementById("gameMessage").textContent =
+    "🏆 MISSION COMPLETE! FINAL SCORE: " + score;
+}
+
+</script>
+
+</body>
+</html>
