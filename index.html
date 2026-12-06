@@ -1,404 +1,448 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>SECRET GAMING HQ</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPORT TIME 🎮</title>
 
 <style>
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    background: #080014;
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-}
-
-header {
-    padding: 25px 10px;
-    background: #16052b;
-    border-bottom: 2px solid #bd55ff;
-    box-shadow: 0 0 20px purple;
-}
-
-h1 {
-    color: #d580ff;
-    text-shadow: 0 0 15px purple;
-}
-
-h2 {
-    color: #d580ff;
-}
-
-p {
-    color: #d8c5ed;
-}
-
-button {
-    padding: 12px 20px;
-    margin: 6px;
-    background: #8b35d6;
-    color: white;
-    border: 2px solid #d580ff;
-    border-radius: 9px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 15px;
-}
-
-button:hover {
-    background: #bd55ff;
-}
-
-.card {
-    background: #19082e;
-    border: 2px solid #8b35d6;
-    border-radius: 15px;
-    max-width: 600px;
-    margin: 25px auto;
-    padding: 20px;
-    box-shadow: 0 0 15px #6815a5;
-}
-
-input {
-    padding: 12px;
-    border-radius: 8px;
-    border: 2px solid purple;
-    margin: 8px;
-    max-width: 90%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #10051e;
+  text-align: center;
 }
 
 .hidden {
-    display: none !important;
+  display: none !important;
 }
 
-#world {
-    display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 3px;
-    max-width: 400px;
-    margin: 20px auto;
+header {
+  padding: 25px 10px;
+  background: linear-gradient(135deg, #260044, #7000a8);
+  border-bottom: 3px solid #c77dff;
+}
+
+h1 {
+  margin: 0;
+  font-size: 42px;
+  color: #e8baff;
+  text-shadow: 0 0 15px #bd4dff;
+}
+
+header p {
+  color: #e8caff;
+}
+
+main {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+.panel {
+  background: #211032;
+  border: 2px solid #873bc4;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 20px auto;
+  box-shadow: 0 0 18px #7100a0;
+}
+
+button {
+  padding: 13px 22px;
+  margin: 8px;
+  border: 2px solid #d9a1ff;
+  border-radius: 12px;
+  background: #6b16a3;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #a12ce8;
+  transform: scale(1.04);
+}
+
+input {
+  padding: 14px;
+  border-radius: 10px;
+  border: 2px solid #a84bff;
+  font-size: 18px;
+  width: 90%;
+  max-width: 350px;
+}
+
+.game-button {
+  width: min(100%, 300px);
+  min-height: 95px;
+  font-size: 21px;
+}
+
+#login {
+  max-width: 450px;
+  margin: 100px auto;
+}
+
+#error {
+  color: #ff6262;
+}
+
+#builderGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  max-width: 420px;
+  margin: 20px auto;
 }
 
 .block {
-    aspect-ratio: 1;
-    border: 2px solid #222;
-    cursor: pointer;
+  aspect-ratio: 1;
+  border: 1px solid #555;
+  background: #777;
+  cursor: pointer;
 }
 
-.grass { background: #45a832; }
-.dirt { background: #8b572a; }
-.stone { background: #999; }
-
-#arena {
-    height: 300px;
-    background: #080014;
-    border: 2px solid #bd55ff;
-    border-radius: 12px;
-    position: relative;
-    overflow: hidden;
-    margin-top: 15px;
+#targetArea {
+  position: relative;
+  height: 280px;
+  background: #090016;
+  border: 2px solid #a84bff;
+  border-radius: 15px;
+  overflow: hidden;
 }
 
 #target {
-    display: none;
-    position: absolute;
-    font-size: 35px;
-    background: transparent;
-    border: none;
-    padding: 0;
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ff38db;
+  box-shadow: 0 0 20px #ff38db;
+  cursor: pointer;
+  display: none;
 }
 
 footer {
-    padding: 25px;
-    color: #9e78ba;
+  padding: 25px;
+  color: #cba4e9;
 }
 </style>
 </head>
 
 <body>
 
+<!-- SECRET PASSWORD SCREEN -->
+<section id="login" class="panel">
+  <h1>🔐 SPORT TIME</h1>
+  <h2>SECRET GAMING HQ</h2>
+  <p>Only true gamers can enter!</p>
+
+  <input
+    type="password"
+    id="password"
+    placeholder="Enter secret password"
+    onkeydown="if(event.key === 'Enter') unlock()"
+  >
+
+  <br>
+
+  <button onclick="unlock()">ENTER HQ 🚀</button>
+
+  <p id="error"></p>
+</section>
+
+<!-- MAIN WEBSITE -->
+<div id="website" class="hidden">
+
 <header>
-    <h1>💜 SECRET GAMING HQ 💜</h1>
-    <p>THE ULTIMATE SECRET GAMING HEADQUARTERS</p>
+  <h1>🎮 SPORT TIME 🎮</h1>
+  <p>YOUR SECRET GAMING HEADQUARTERS</p>
 </header>
 
-<!-- PASSWORD SCREEN -->
+<main>
 
-<section id="login" class="card">
-    <h2>🔒 SECRET ACCESS</h2>
-    <p>Only authorized gamers can enter!</p>
+  <!-- HOME MENU -->
+  <section id="home" class="panel">
+    <h2>WELCOME, GAMER!</h2>
+    <p>Choose your next adventure.</p>
 
-    <input type="password" id="password"
-    placeholder="Enter secret password">
+    <button class="game-button" onclick="openMinecraft()">
+      ⛏️ LOAD MINECRAFT
+    </button>
+
+    <button class="game-button" onclick="showGame('builder')">
+      🧱 BLOCK BUILDER
+    </button>
+
+    <button class="game-button" onclick="showGame('strike')">
+      🎯 NEON STRIKE
+    </button>
 
     <br>
 
-    <button onclick="login()">UNLOCK HQ</button>
+    <button onclick="lockHQ()">🔒 LOCK SECRET HQ</button>
+  </section>
 
-    <p id="loginMessage"></p>
-    <small>Demo password: GAMER123</small>
-</section>
+  <!-- BLOCK BUILDER -->
+  <section id="builder" class="panel hidden">
+    <h2>🧱 BLOCK BUILDER</h2>
+    <p>Choose a block and click squares to build!</p>
 
-<!-- MAIN MENU -->
+    <button onclick="chooseBlock('#319b39')">🌿 Grass</button>
+    <button onclick="chooseBlock('#8b542d')">🟫 Dirt</button>
+    <button onclick="chooseBlock('#888888')">🪨 Stone</button>
+    <button onclick="chooseBlock('#2876d2')">💎 Diamond</button>
 
-<main id="home" class="hidden">
+    <div id="builderGrid"></div>
 
-    <section class="card">
-        <h2>🎮 WELCOME, AGENT!</h2>
-        <p>Your secret gaming headquarters is ready.</p>
+    <button onclick="showGame('home')">🏠 Home</button>
+  </section>
 
-        <button onclick="showGame('minecraft')">
-            ⛏️ BLOCK WORLD
-        </button>
+  <!-- NEON STRIKE -->
+  <section id="strike" class="panel hidden">
+    <h2>🎯 NEON STRIKE</h2>
+    <p>Click the glowing target as many times as possible!</p>
 
-        <button onclick="showGame('shooter')">
-            🎯 NEON STRIKE
-        </button>
+    <h3>Score: <span id="score">0</span></h3>
+    <h3>Time: <span id="time">30</span></h3>
 
-        <button onclick="logout()">
-            🔒 LOCK HQ
-        </button>
-    </section>
+    <button id="startButton" onclick="startStrike()">
+      START GAME
+    </button>
 
-    <!-- BLOCK BUILDING GAME -->
+    <div id="targetArea">
+      <div id="target" onclick="hitTarget()"></div>
+    </div>
 
-    <section id="minecraft" class="card hidden">
-
-        <h2>⛏️ SECRET BLOCK WORLD</h2>
-
-        <p>Select a block and click a square to build!</p>
-
-        <button onclick="chooseBlock('grass')">
-            🌱 Grass
-        </button>
-
-        <button onclick="chooseBlock('dirt')">
-            🟫 Dirt
-        </button>
-
-        <button onclick="chooseBlock('stone')">
-            🪨 Stone
-        </button>
-
-        <div id="world"></div>
-
-        <p id="blockMessage">Choose a block!</p>
-
-        <button onclick="showGame('home')">
-            BACK TO HQ
-        </button>
-
-    </section>
-
-    <!-- SHOOTING GAME -->
-
-    <section id="shooter" class="card hidden">
-
-        <h2>🎯 NEON STRIKE</h2>
-
-        <p>Hit as many targets as possible in 30 seconds!</p>
-
-        <h3>
-            SCORE: <span id="score">0</span>
-        </h3>
-
-        <h3>
-            TIME: <span id="time">30</span>
-        </h3>
-
-        <div id="arena">
-            <button id="target"
-            onclick="hitTarget()">🎯</button>
-        </div>
-
-        <button onclick="startGame()" id="startButton">
-            START MISSION
-        </button>
-
-        <p id="gameMessage">Ready, agent?</p>
-
-        <button onclick="showGame('home')">
-            BACK TO HQ
-        </button>
-
-    </section>
+    <button onclick="showGame('home')">🏠 Home</button>
+  </section>
 
 </main>
 
 <footer>
-    <p>🔒 SECRET GAMING HQ © 2026</p>
-    <p>Created by a future game developer!</p>
+  SPORT TIME © 2026 | GAME ON! 🎮
 </footer>
+
+</div>
 
 <script>
 
 // PASSWORD SYSTEM
+function unlock() {
+  const pass = document.getElementById("password").value;
 
-function login() {
-
-    let password =
-    document.getElementById("password").value;
-
-    if (password === "GAMER123") {
-
-        document.getElementById("login").classList.add("hidden");
-
-        document.getElementById("home").classList.remove("hidden");
-
-    } else {
-
-        document.getElementById("loginMessage").textContent =
-        "❌ WRONG PASSWORD! TRY AGAIN!";
-
-    }
+  if (pass === "JISHdabest") {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("website").classList.remove("hidden");
+    document.getElementById("error").textContent = "";
+  } else {
+    document.getElementById("error").textContent =
+      "❌ WRONG PASSWORD! TRY AGAIN!";
+  }
 }
 
-function logout() {
+function lockHQ() {
+  stopStrike();
 
-    document.getElementById("home").classList.add("hidden");
-
-    document.getElementById("login").classList.remove("hidden");
-
-    document.getElementById("password").value = "";
+  document.getElementById("website").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("password").value = "";
 }
 
-// GAME NAVIGATION
-
+// NAVIGATION
 function showGame(game) {
+  document.getElementById("home").classList.toggle(
+    "hidden", game !== "home"
+  );
 
-    document.getElementById("minecraft").classList.add("hidden");
+  document.getElementById("builder").classList.toggle(
+    "hidden", game !== "builder"
+  );
 
-    document.getElementById("shooter").classList.add("hidden");
+  document.getElementById("strike").classList.toggle(
+    "hidden", game !== "strike"
+  );
 
-    if (game === "minecraft") {
-        document.getElementById("minecraft").classList.remove("hidden");
-    }
-
-    if (game === "shooter") {
-        document.getElementById("shooter").classList.remove("hidden");
-    }
-
-    if (game === "home") {
-        // Both games remain hidden.
-    }
+  if (game !== "strike") stopStrike();
 }
 
-// BLOCK BUILDING GAME
+// BLOCK BUILDER
+let currentBlock = "#319b39";
 
-let selectedBlock = "grass";
-
-const world = document.getElementById("world");
-
-function chooseBlock(block) {
-
-    selectedBlock = block;
-
-    document.getElementById("blockMessage").textContent =
-    "Selected: " + block;
+function chooseBlock(color) {
+  currentBlock = color;
 }
 
-for (let i = 0; i < 64; i++) {
+function buildGrid() {
+  const grid = document.getElementById("builderGrid");
+  grid.innerHTML = "";
 
-    let block = document.createElement("div");
+  for (let i = 0; i < 64; i++) {
+    const block = document.createElement("div");
+    block.className = "block";
 
-    block.className = "block grass";
+    block.onclick = function() {
+      block.style.background = currentBlock;
+    };
 
-    block.addEventListener("click", function() {
-
-        block.className = "block " + selectedBlock;
-
-        document.getElementById("blockMessage").textContent =
-        "You placed a " + selectedBlock + " block!";
-
-    });
-
-    world.appendChild(block);
+    grid.appendChild(block);
+  }
 }
 
-// NEON SHOOTING GAME
+// NEON STRIKE
+let strikeScore = 0;
+let seconds = 30;
+let strikeTimer = null;
+let strikeRunning = false;
 
-let score = 0;
-let timeLeft = 30;
-let playing = false;
-let timer;
+function startStrike() {
+  stopStrike();
 
-const target = document.getElementById("target");
-const arena = document.getElementById("arena");
+  strikeScore = 0;
+  seconds = 30;
+  strikeRunning = true;
+
+  document.getElementById("score").textContent = strikeScore;
+  document.getElementById("time").textContent = seconds;
+  document.getElementById("target").style.display = "block";
+  document.getElementById("startButton").textContent = "RESTART GAME";
+
+  moveTarget();
+
+  strikeTimer = setInterval(function() {
+    seconds--;
+
+    document.getElementById("time").textContent = seconds;
+
+    if (seconds <= 0) {
+      stopStrike();
+
+      document.getElementById("target").style.display = "none";
+
+      alert("GAME OVER! Your score: " + strikeScore);
+    }
+  }, 1000);
+}
 
 function moveTarget() {
+  const area = document.getElementById("targetArea");
+  const target = document.getElementById("target");
 
-    let maxX = arena.clientWidth - target.offsetWidth;
+  const maxX = area.clientWidth - target.offsetWidth;
+  const maxY = area.clientHeight - target.offsetHeight;
 
-    let maxY = arena.clientHeight - target.offsetHeight;
-
-    target.style.left = Math.random() * maxX + "px";
-
-    target.style.top = Math.random() * maxY + "px";
-}
-
-function startGame() {
-
-    if (playing) return;
-
-    score = 0;
-    timeLeft = 30;
-    playing = true;
-
-    document.getElementById("score").textContent = score;
-
-    document.getElementById("time").textContent = timeLeft;
-
-    document.getElementById("gameMessage").textContent =
-    "🎯 HIT THE TARGET!";
-
-    target.style.display = "block";
-
-    document.getElementById("startButton").disabled = true;
-
-    moveTarget();
-
-    timer = setInterval(function() {
-
-        timeLeft--;
-
-        document.getElementById("time").textContent = timeLeft;
-
-        if (timeLeft <= 0) {
-            endGame();
-        }
-
-    }, 1000);
+  target.style.left = Math.random() * Math.max(0, maxX) + "px";
+  target.style.top = Math.random() * Math.max(0, maxY) + "px";
 }
 
 function hitTarget() {
+  if (!strikeRunning) return;
 
-    if (!playing) return;
+  strikeScore++;
 
-    score += 10;
+  document.getElementById("score").textContent = strikeScore;
 
-    document.getElementById("score").textContent = score;
-
-    moveTarget();
+  moveTarget();
 }
 
-function endGame() {
+function stopStrike() {
+  strikeRunning = false;
 
-    playing = false;
-
-    clearInterval(timer);
-
-    target.style.display = "none";
-
-    document.getElementById("startButton").disabled = false;
-
-    document.getElementById("gameMessage").textContent =
-    "🏆 MISSION COMPLETE! FINAL SCORE: " + score;
+  if (strikeTimer) {
+    clearInterval(strikeTimer);
+    strikeTimer = null;
+  }
 }
+
+// YOUR ORIGINAL MINECRAFT LAUNCHER
+function openMinecraft() {
+
+  const newTab = window.open("about:blank", "_blank");
+
+  if (!newTab) {
+    alert("Please allow pop-ups for SPORT TIME and try again!");
+    return;
+  }
+
+  const doc = newTab.document;
+
+  doc.open();
+
+  doc.write(`
+    <!DOCTYPE html>
+    <html style="width:100%;height:100%;background:black;">
+    <head>
+      <meta charset="UTF-8">
+      <title>Minecraft JS Version Online</title>
+
+      <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+      <link rel="shortcut icon"
+        type="image/png"
+        href="https://cdn.jsdelivr.net/gh/genizy/mc@main/shared/game.png">
+
+      <style>
+        html, body {
+          margin: 0;
+          width: 100%;
+          height: 100%;
+          background: #000;
+          overflow: hidden;
+        }
+
+        .webgl-content {
+          width: 100vw;
+          height: 100vh;
+        }
+
+        #game_frame {
+          width: 100%;
+          height: 100%;
+        }
+      </style>
+
+      <script>
+        window.disableUserscripts = true;
+
+        window.__eaglercraftLoaderClient = {
+          container: "game_frame",
+          name: "Eaglercraft 1.12",
+          file: "net.peytonplayz585.eaglercraft.v1_12.client",
+          cid: "bafybeidrnchyech7b26rqhm3tayt7p6mxvl23lzd4f5mcyqda7hbrzyal4",
+          path: "",
+          download: "https://cdn.jsdelivr.net/gh/FunkyTimmy/TimmyPortal@main/1.12.2.gz",
+          dlSize: 15601341,
+          gzip: true
+        };
+      <\/script>
+
+      <script src="https://cdn.jsdelivr.net/gh/rocketred2406/minecraft@main/minecraft-client-loader.js"><\/script>
+
+    </head>
+
+    <body>
+      <div class="webgl-content">
+        <div id="game_frame"></div>
+      </div>
+    </body>
+    </html>
+  `);
+
+  doc.close();
+}
+
+// START WEBSITE
+buildGrid();
 
 </script>
 
